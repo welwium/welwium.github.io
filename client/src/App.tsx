@@ -107,7 +107,7 @@ function Home() {
 
 function useCatalog() {
   const [catalog, setCatalog] = useState(products);
-  useEffect(() => { supabase.from("products").select("*").order("created_at").then(({ data }) => { if (data?.length) setCatalog(data.map((row: any) => ({ ...row, image: row.image_url || imageUrls.hero, specs: row.specs || [], variants: row.variants || [], gallery: row.gallery_urls?.length ? row.gallery_urls : [row.image_url || imageUrls.hero] }))); }); }, []);
+  useEffect(() => { supabase.from("products").select("*").order("created_at").then(({ data }) => { if (data?.length) { const remote = data.map((row: any) => ({ ...row, image: row.image_url || imageUrls.hero, specs: row.specs || [], variants: row.variants || [], gallery: row.gallery_urls?.length ? row.gallery_urls : [row.image_url || imageUrls.hero] })); const remoteSlugs = new Set(remote.map((item: Product) => item.slug)); setCatalog([...remote, ...products.filter(item => !remoteSlugs.has(item.slug))]); } }); }, []);
   return catalog;
 }
 
