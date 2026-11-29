@@ -30,6 +30,6 @@ export const products: Product[] = [
 ];
 
 export const siteSettings = {
-  whatsappNumber: "923001234567",
+  whatsappNumber: "923111693331",
   adminPassword: "welwium-demo",
 };
