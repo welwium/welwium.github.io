@@ -113,3 +113,30 @@ on conflict (slug) do nothing;
 
 -- Create this bucket from Storage -> New Bucket in the dashboard, named site-media.
 -- Keep it public for product and hero image URLs used by the storefront.
+
+-- Product-area copy and interactive model controls.
+alter table public.site_settings add column if not exists collection_eyebrow text not null default 'The first collection';
+alter table public.site_settings add column if not exists collection_heading text not null default 'Objects with|intention.';
+alter table public.site_settings add column if not exists collection_body text not null default 'We design the future in tactile materials, soft light, and calm interfaces.';
+alter table public.site_settings add column if not exists manifesto_eyebrow text not null default '02 / A better relationship';
+alter table public.site_settings add column if not exists manifesto_heading text not null default 'Made to recede|into your|life.';
+alter table public.site_settings add column if not exists manifesto_one_title text not null default 'Material first';
+alter table public.site_settings add column if not exists manifesto_one_body text not null default 'Technology should invite touch. We begin with how a thing feels before deciding what it does.';
+alter table public.site_settings add column if not exists manifesto_two_title text not null default 'Quietly capable';
+alter table public.site_settings add column if not exists manifesto_two_body text not null default 'The best interface is often the one that knows when to get out of your way.';
+alter table public.site_settings add column if not exists manifesto_three_title text not null default 'Rooted here';
+alter table public.site_settings add column if not exists manifesto_three_body text not null default 'From Pakistan to everywhere, our perspective is local, warm, and entirely forward.';
+alter table public.site_settings add column if not exists products_eyebrow text not null default 'The collection / 2026';
+alter table public.site_settings add column if not exists products_heading text not null default 'Objects with|intention.';
+alter table public.site_settings add column if not exists products_body text not null default 'Five starting points for a more considered relationship with technology. The collection will evolve as we do.';
+alter table public.site_settings add column if not exists product_card_button_text text not null default 'Check it out';
+alter table public.site_settings add column if not exists order_button_text text not null default 'Order now';
+alter table public.site_settings add column if not exists model_eyebrow text not null default 'Interactive material study';
+alter table public.site_settings add column if not exists model_hint text not null default 'Drag to orbit · scroll to zoom';
+
+insert into public.products (slug, name, category, eyebrow, description, detail, price, image_url, accent, specs, variants, gallery_urls)
+values ('chronos', 'CHRONO / 06', 'Wearable intelligence', 'Time, tuned', 'A considered watch object with a quiet digital pulse.', 'CHRONO / 06 is WELWIUM’s first wearable study: a tactile timepiece rendered in onyx, champagne metal, and a calm, responsive face.', 'PKR 74,500', '/assets/welwium-hero.webp', '#D7B77A', array['Interactive 3D study', 'Onyx case / champagne bezel', 'Adaptive haptic concept'], array['Onyx / Champagne', 'Dawn / Onyx'], array['/assets/welwium-hero.webp', '/assets/welwium-aura.webp', '/assets/welwium-orbit.webp'])
+on conflict (slug) do update set name = excluded.name, category = excluded.category, eyebrow = excluded.eyebrow, description = excluded.description, detail = excluded.detail, price = excluded.price, specs = excluded.specs, variants = excluded.variants, gallery_urls = excluded.gallery_urls, updated_at = now();
+
+-- Ensure the deployed PostgREST schema sees collection_button_text and all new fields.
+notify pgrst, 'reload schema';
