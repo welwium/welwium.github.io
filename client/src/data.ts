@@ -8,6 +8,8 @@ export type Product = {
   price: string;
   image: string;
   accent: string;
+  sku?: string;
+  shippingNote?: string;
   specs: string[];
   variants?: string[];
   gallery?: string[];

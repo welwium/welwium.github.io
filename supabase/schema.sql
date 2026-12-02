@@ -111,8 +111,31 @@ values
 ('solace','SOLACE / 05','Recovery systems','Rest, reimagined','A future-facing ritual for the moments between everything else.','SOLACE / 05 is a soft interface for breath, light, and the small spaces where your day resets.','PKR 54,500','/assets/welwium-hero.webp','#D7B77A',array['Dawn light therapy','Quiet room sensing','Material-led controls'],array['Onyx / Calm','Champagne / Warm'],array['/assets/welwium-hero.webp','/assets/welwium-aura.webp'])
 on conflict (slug) do nothing;
 
--- Create this bucket from Storage -> New Bucket in the dashboard, named site-media.
--- Keep it public for product and hero image URLs used by the storefront.
+-- Product media storage. The bucket is public for storefront image URLs,
+-- while writes remain restricted to the authenticated WELWIUM admin user.
+insert into storage.buckets (id, name, public)
+values ('site-media', 'site-media', true)
+on conflict (id) do update set public = true;
+
+drop policy if exists "Public can read site media" on storage.objects;
+create policy "Public can read site media" on storage.objects
+for select to public using (bucket_id = 'site-media');
+
+drop policy if exists "Admins can upload site media" on storage.objects;
+create policy "Admins can upload site media" on storage.objects
+for insert to authenticated
+with check (bucket_id = 'site-media' and exists (select 1 from public.admin_users where id = auth.uid()));
+
+drop policy if exists "Admins can update site media" on storage.objects;
+create policy "Admins can update site media" on storage.objects
+for update to authenticated
+using (bucket_id = 'site-media' and exists (select 1 from public.admin_users where id = auth.uid()))
+with check (bucket_id = 'site-media' and exists (select 1 from public.admin_users where id = auth.uid()));
+
+drop policy if exists "Admins can delete site media" on storage.objects;
+create policy "Admins can delete site media" on storage.objects
+for delete to authenticated
+using (bucket_id = 'site-media' and exists (select 1 from public.admin_users where id = auth.uid()));
 
 -- Product-area copy and interactive model controls.
 alter table public.site_settings add column if not exists collection_eyebrow text not null default 'The first collection';

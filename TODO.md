@@ -2,7 +2,7 @@
 
 ## Public brand experience
 - [x] Build a clean, minimal WELWIUM homepage for a premium Pakistan-based technology brand using an onyx/champagne/dawn system at approximately 40% / 50% / 10%.
-- [x] Provide large visual hero media, minimal copy, glassmorphic CTAs, smooth animations, responsive behavior, and layered/stacked section transitions while scrolling.
+- [x] Provide large visual hero media, minimal copy, glassmorphic CTAs, smooth animations, responsive behavior, and normal editorial section blocks without homepage stacking.
 - [x] Use KAGLIS BY MAITO HACKA for subheadings or a clearly replaceable fallback until the font file is supplied, OSWALD BY VERNON ADAMS for headings, and Libre Baskerville for paragraphs and small text.
 
 ## Products
@@ -35,4 +35,5 @@
 3. Create a public Storage bucket named `site-media` for future image uploads.
 4. Replace the placeholder WhatsApp recipient `923001234567` in `site_settings` before launch.
 5. Supply the proprietary KAGLIS font file if the final brand asset is available.
-6. Complete Storage-backed image upload/replacement controls after the bucket is created.
+6. Storage-backed image upload/replacement controls are implemented with the `site-media` bucket and authenticated admin object policies in `supabase/schema.sql`.
+7. The product editor provides Shopify-style Basics, Pricing, Media, Options, and Search preview sections, with Enter/comma pill inputs for variants and specs.
